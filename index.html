@@ -8,47 +8,47 @@
 :root{--fg:#f3eee2;--ac:#e59a3a;--mu:#a9bcae;--bd:#35523f;--glass:#10261a;box-sizing:border-box}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 input{user-select:text;-webkit-user-select:text}
-html,body{height:100%;margin:0;color:var(--fg);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
-body{background:radial-gradient(ellipse at 50% 35%,#265c3e 0%,#14341f 48%,#07120b 100%) fixed}
+html,body{min-height:100%;margin:0;color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body{background:radial-gradient(ellipse at 50% 30%,#265c3e 0%,#14341f 50%,#07120b 100%) fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 5px);pointer-events:none}
-button,input{font:inherit;border-radius:10px;border:1px solid var(--bd);padding:8px 12px;margin:2px 3px 2px 0;background:#0d1f15;color:var(--fg)}
+button,input,select{font:inherit;border-radius:10px;border:1px solid var(--bd);padding:9px 13px;margin:3px 3px 3px 0;background:#0d1f15;color:var(--fg)}
 button{background:linear-gradient(#f0a948,#d17f1f);color:#1a1209;border-color:#f0a948;font-weight:700;box-shadow:0 2px 0 #8a520f}
 button.g{background:transparent;color:var(--fg);border-color:var(--bd);box-shadow:none}button:disabled{opacity:.3;box-shadow:none}
 button:active{transform:translateY(1px)}
 .mu{color:var(--mu);font-size:12px}
-/* giriş */
-.entry{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:10px}
-.logo{font-size:clamp(40px,9vw,84px);font-weight:900;letter-spacing:.18em;margin:0;background:linear-gradient(#ffe2a8,#e59a3a 60%,#9a5a12);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 6px 30px #e59a3a44}
+/* giriş ve menüler */
+.entry{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:14px}
+.logo{font-size:clamp(38px,12vw,70px);font-weight:900;letter-spacing:.16em;margin:0;background:linear-gradient(#ffe2a8,#e59a3a 60%,#9a5a12);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mu);letter-spacing:.3em;font-size:12px;text-transform:uppercase}
-.play{font-size:clamp(28px,6vw,44px);padding:.5em 2.2em;border-radius:70px;animation:pl 1.8s ease-in-out infinite;letter-spacing:.1em;margin:6px}
-@keyframes pl{50%{transform:scale(1.05);box-shadow:0 2px 0 #8a520f,0 0 40px #e59a3a99}}
-.opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}.opts input{width:150px;margin:0}
-/* oyun düzeni */
-body.ig #rot{display:none}
-@media (orientation:portrait){body.ig #rot{display:flex}body.ig #app{visibility:hidden}}
-#rot{position:fixed;inset:0;z-index:90;background:#07120b;align-items:center;justify-content:center;flex-direction:column;font-size:20px;text-align:center;display:none}
-#rot b{font-size:60px;animation:rt 2s infinite}@keyframes rt{50%{transform:rotate(90deg)}}
-.game{--sw:290px;display:grid;grid-template-columns:1fr var(--sw);grid-template-rows:auto 1fr;height:100dvh;gap:6px;padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left))}
-@media (max-width:760px){.game{--sw:215px}}
-.top{grid-column:1/3;display:flex;justify-content:space-between;align-items:center}
+.bigbtn,.bigin{font-size:clamp(24px,7vw,34px);width:min(88vw,420px);padding:.55em 1em;border-radius:70px;margin:0;letter-spacing:.08em;text-align:center}
+.bigin{background:#0d1f15;border:2px solid var(--ac);font-weight:700;text-transform:uppercase}
+.bigin::placeholder{color:#6f8a77}
+.play{animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.04);box-shadow:0 2px 0 #8a520f,0 0 40px #e59a3a99}}
+.form{width:min(92vw,460px);text-align:left;background:var(--glass);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff14}.row:last-child{border:0}
+.row b{display:inline-block;min-width:34px;text-align:center;font-size:18px}.row button{padding:4px 12px;margin:0 2px}
+.form input[type=text]{width:100%;margin:4px 0}
+/* oyun */
+.game{max-width:560px;margin:0 auto;padding:8px 8px 24px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
 .top .rm{font-weight:700}.ib{padding:5px 10px;position:relative}.bd{position:absolute;top:-4px;right:-4px;background:#d33;color:#fff;border-radius:10px;font-size:10px;padding:0 5px}
-.tbl{display:flex;flex-direction:column;min-height:0;gap:4px}.side{display:flex;flex-direction:column;min-height:0;gap:6px}
-.opp{display:flex;gap:6px;justify-content:center;overflow-x:auto;padding:2px}
-.mid{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,40px);min-height:0}
+.opp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mid{display:flex;justify-content:space-around;align-items:center;padding:2px 0}
 .pile{text-align:center;font-size:11px;color:var(--mu)}
-.pile .it{width:clamp(36px,9vh,54px);height:clamp(50px,13vh,76px);margin:0 auto 2px;border-radius:7px;border:2px solid #ffffff55;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 4px #000}
+.pile .it{width:46px;height:64px;margin:0 auto 3px;border-radius:7px;border:2px solid #ffffff55;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 4px #000}
 #deck .it{background:repeating-linear-gradient(45deg,#16130f,#16130f 5px,#2a241b 5px,#2a241b 10px);box-shadow:2px 2px 0 #0007,4px 4px 0 #0005}
-#pool .it{background:#111 url(/img/isadami.jpg) center/cover}#bank .it{background:radial-gradient(#4a3a1c,#1e170a);border-radius:50%;width:clamp(44px,11vh,62px);height:clamp(44px,11vh,62px)}#bank .it img{width:60%}
-.seat{background:var(--glass);border:1px solid var(--bd);border-radius:12px;padding:5px 8px 8px;position:relative;box-shadow:0 4px 14px #0008;transition:box-shadow .3s}
+#pool .it{background:#111 url(/img/isadami.jpg) center/cover}#bank .it{background:radial-gradient(#4a3a1c,#1e170a);border-radius:50%;width:56px;height:56px}#bank .it img{width:60%}
+.seat{background:var(--glass);border:1px solid var(--bd);border-radius:12px;padding:6px 8px 10px;position:relative;box-shadow:0 4px 14px #0008}
+.seat.me{background:#173523}
 .seat.turn{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset,0 0 24px #e59a3a88;animation:glow 1.6s ease-in-out infinite}
 .seat.talk{box-shadow:0 0 0 2px #4aa3ff inset,0 0 20px #4aa3ffaa}.seat.talk::after{content:"🎙";position:absolute;right:6px;top:2px;font-size:14px}
 .seat.dead{opacity:.5}.seat.off .nm{opacity:.5}
 @keyframes glow{50%{box-shadow:0 0 0 2px var(--ac) inset,0 0 36px #e59a3acc}}
-.nm{font-weight:700;font-size:13px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .tm{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:1px 6px;border-radius:10px;color:#fff;font-weight:700}.tm.L{background:#2f6fd0}.tm.U{background:#c0392b}
-.co{display:flex;align-items:center;gap:4px;font-size:13px}.co img{width:16px;height:16px;border-radius:50%}
-.hand{display:flex;justify-content:center;margin-top:5px;min-height:20px}
-.mine .seat{display:flex;align-items:center;justify-content:center;gap:18px}.mine .hand{margin:0}
+.co{display:flex;align-items:center;gap:4px;font-size:14px}.co img{width:17px;height:17px;border-radius:50%}
+.hand{display:flex;justify-content:center;margin-top:8px;min-height:20px;padding-left:2px}
 .hide .cd{visibility:hidden}
 /* kartlar */
 .cd{--h:100px;position:relative;height:var(--h);aspect-ratio:5/7;border-radius:calc(var(--h)*.07);margin-left:calc(var(--h)*-.2);transform:rotate(var(--r,0deg));background:linear-gradient(150deg,var(--c,#444),#000 170%);border:calc(var(--h)*.028) solid var(--c,#444);outline:1px solid #ffffff55;box-shadow:0 6px 14px #000b;flex:none;font-size:calc(var(--h)/13);overflow:hidden}
@@ -61,52 +61,41 @@ body.ig #rot{display:none}
 .cd.back{background:repeating-linear-gradient(45deg,#16130f,#16130f 6px,#262017 6px,#262017 12px);border-color:#3a3020;display:flex;align-items:center;justify-content:center}
 .cd.back i{font-style:normal;writing-mode:vertical-rl;color:var(--ac);font-size:1.1em;font-weight:900;letter-spacing:.2em}
 .cd.dead{filter:grayscale(1) brightness(.5)}
-.opp .cd{--h:clamp(44px,14vh,74px)}.me .cd{--h:clamp(84px,31vh,160px)}.cd.sprite{--h:54px;position:fixed;left:0;top:0;margin:0}
-/* panel */
-.pnl{flex:1;min-height:0;overflow:auto;background:var(--glass);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;font-size:14px}
-.pnl button{font-size:13px;padding:7px 9px}
-.logb{max-height:36%;overflow:auto;background:var(--glass);border:1px solid var(--bd);border-radius:12px;padding:6px 10px;font-size:12px}.logb div{padding:2px 0;border-bottom:1px solid #ffffff14}
+.opp .cd{--h:min(24vw,92px)}.me .cd{--h:min(44vw,190px)}.cd.sprite{--h:56px;position:fixed;left:0;top:0;margin:0}
+.pnl{background:var(--glass);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:14px}
+.logb{background:var(--glass);border:1px solid var(--bd);border-radius:12px;padding:6px 10px;font-size:12px;max-height:150px;overflow:auto}.logb div{padding:2px 0;border-bottom:1px solid #ffffff14}
 /* fx */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
-.fxb{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:clamp(24px,8vh,46px);font-weight:900;letter-spacing:.08em;color:#fff;text-shadow:0 3px 14px #000;white-space:nowrap}
-.big{--bh:min(62vh,300px);position:fixed;left:50%;top:46%;height:var(--bh);width:calc(var(--bh)*.714);margin:calc(var(--bh)/-2) 0 0 calc(var(--bh)*-.357);perspective:900px}
+.fxb{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:clamp(28px,9vw,46px);font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:0 3px 14px #000;white-space:nowrap}
+.big{--bh:min(50vh,360px);position:fixed;left:50%;top:44%;height:var(--bh);width:calc(var(--bh)*.714);margin:calc(var(--bh)/-2) 0 0 calc(var(--bh)*-.357);perspective:900px}
 .big .in{position:relative;width:100%;height:100%;transform-style:preserve-3d}
 .big .f,.big .k{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;overflow:hidden}.big .f{transform:rotateY(180deg)}
 .big .cd{--h:var(--bh);width:100%;height:100%;margin:0;transform:none;aspect-ratio:auto}
-.cap{position:fixed;left:0;right:0;top:calc(46% + min(62vh,300px)/2 + 8px);text-align:center;font-weight:800;font-size:18px;text-shadow:0 2px 10px #000}
+.cap{position:fixed;left:0;right:0;top:calc(44% + min(50vh,360px)/2 + 8px);text-align:center;font-weight:800;font-size:18px;text-shadow:0 2px 10px #000}
 .sprite{position:fixed;left:0;top:0}.sprite img{width:22px;height:22px;border-radius:50%}
 .fl{position:fixed;font-weight:800;font-size:20px;text-shadow:0 2px 6px #000}
-.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#c0392b;color:#fff;padding:8px 14px;border-radius:10px;z-index:80}
-/* sohbet ve yardım */
-#chat{position:fixed;left:8px;bottom:8px;width:min(46vw,330px);height:min(62vh,230px);background:#0d1f15ee;border:1px solid var(--bd);border-radius:12px;z-index:70;display:none;flex-direction:column;padding:6px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#c0392b;color:#fff;padding:8px 14px;border-radius:10px;z-index:80;max-width:90vw;text-align:center}
+#chat{position:fixed;left:8px;right:8px;bottom:8px;height:min(46vh,300px);max-width:560px;margin:auto;background:#0d1f15f2;border:1px solid var(--bd);border-radius:12px;z-index:70;display:none;flex-direction:column;padding:6px}
 #chat.on{display:flex}#cl{flex:1;overflow:auto;font-size:13px}#cl div{padding:1px 0}.cin{display:flex}.cin input{flex:1;min-width:0}
 #help{position:fixed;inset:0;background:#000b;z-index:85;display:none;align-items:center;justify-content:center;padding:14px}#help.on{display:flex}
 #help .bx{background:#10261a;border:1px solid var(--bd);border-radius:14px;max-width:560px;max-height:90vh;overflow:auto;padding:14px;font-size:13px}#help p{margin:5px 0}
 </style></head><body>
-<div id="app"></div><div id="fx"></div><div id="rot"><b>📱</b>Oyun için telefonu yan çevir</div>
+<div id="app"></div><div id="fx"></div>
 <div id="chat"><div id="cl"></div><div class="cin"><input id="ci" maxlength="140" placeholder="Mesaj yaz…"><button onclick="sendChat()">Gönder</button></div></div>
-<div id="help" onclick="this.classList.remove('on')"><div class="bx"><b>Hamle rehberi</b>
-<p>Her karakter hamlesi bir iddiadır, blöf yapabilirsin. Meydan okuyan haksızsa kart kaybeder, blöf yakalanırsa sen kaybedersin. 10+ altında Entrika zorunlu.</p>
-<p>Aynı takımdakiler birbirine Entrika, Baskı, Yolsuzluk, Manipülasyon, Polis vuruşu yapamaz ve Uluslararası Desteği engelleyemez (herkes aynı takımdaysa serbest).</p>
-<p>Dönüşüm: Kara Para havuzuna 1 altın = kendi takımın, 2 altın = rakibin takımı değişir. Kara Para: İş Adamın yoksa havuzu al.</p>
-<p>Polis: 5 altınla vurur (Aktivist engeller), Gazeteciyi engeller. Dedektif: bir rakibin kartına bakar (Dedektif engeller). Suikastçı (destede tek): 7 altınla herkesi vurur, engellenemez. Politikacı: tek kartın kaldıysa tekrar iki kart olursun. Kayyum: elenenin altınlarını al.</p>
-<p>Ses: 🎤 ile mikrofonu aç. Konuşma sırası sende, meydan okuma ya da engelleme sırasında ilgili oyuncuya açılır, diğer zamanlarda mikrofon kapalıdır.</p>
-<p class="mu">Kapatmak için dokun.</p></div></div>
+<div id="help" onclick="this.classList.remove('on')"><div class="bx" id="hb"></div></div>
 <script>
 const A={yerel:{n:'Yerel Destek (+1)'},ulus:{n:'Uluslararası Destek (+2)',blk:['İş Adamı']},donusme:{n:'Dönüşüm: kendin (1 altın)'},donus:{n:'Dönüşüm: rakip (2 altın)',t:1},
-karapara:{n:'Kara Para (havuzu al)',ch:'İş Adamı',neg:1},entrika:{n:'Entrika (7 altın)',t:1},holding:{n:'Holding Desteği (+3)',ch:'İş Adamı'},
-baski:{n:'Baskı (3 altın)',ch:'Subay',t:1,blk:['Aktivist','Avukat']},yolsuz:{n:'Yolsuzluk (2 altın al)',ch:'Bürokrat',t:1,blk:['Bürokrat','Politikacı']},
-cevre:{n:'Çevre Sağlama',ch:'Politikacı'},manip:{n:'Manipülasyon',ch:'Gazeteci',t:1,blk:['Gazeteci','Polis']},polis:{n:'Polis: Vur (5 altın)',ch:'Polis',t:1,blk:['Aktivist']},dedektif:{n:'Dedektif: Kart gör',ch:'Dedektif',t:1,blk:['Dedektif']},suikast:{n:'Suikast (7 altın)',ch:'Suikastçı',t:1},kayyum:{n:'Kayyum (elenenin altınları)',ch:'Avukat',t:1}};
-
+karapara:{n:'Kara Para (havuzu al)',ch:'İş Adamı',neg:1},entrika:{n:'Entrika',t:1},holding:{n:'Holding Desteği (+3)',ch:'İş Adamı'},
+baski:{n:'Baskı',ch:'Subay',t:1,blk:['Aktivist','Avukat']},yolsuz:{n:'Yolsuzluk',ch:'Bürokrat',t:1,blk:['Bürokrat','Politikacı']},
+cevre:{n:'Çevre Sağlama',ch:'Politikacı'},manip:{n:'Manipülasyon',ch:'Gazeteci',t:1,blk:['Gazeteci','Polis']},kayyum:{n:'Kayyum (elenenin altınları)',ch:'Avukat',t:1},
+polis:{n:'Polis: Vur',ch:'Polis',t:1,blk:['Aktivist']},dedektif:{n:'Dedektif: Kart gör',ch:'Dedektif',t:1,blk:['Dedektif']},suikast:{n:'Suikast',ch:'Suikastçı',t:1}};
 const TN={L:'Liberal',U:'Ulusalcı'};
 const FLAG='<svg width="11" height="11" viewBox="0 0 10 10"><path d="M1 0v10M1 1h8l-2 2 2 2H1" fill="#fff" stroke="#fff"/></svg>';
 const WING='<svg width="12" height="12" viewBox="0 0 10 10"><path d="M1 8C2 4 5 1 9 1 8 4 6 7 3 8L1 9z" fill="#fff"/></svg>';
 const SL={'İş Adamı':'isadami','Subay':'subay','Bürokrat':'burokrat','Politikacı':'politikaci','Aktivist':'aktivist','Avukat':'avukat','Gazeteci':'gazeteci','Polis':'polis','Dedektif':'dedektif','Suikastçı':'suikastci'};
-const CI={'İş Adamı':{col:'#2e6b3a',tx:'Holding +3 · Uluslararası Desteği engeller'},'Subay':{col:'#4a5a28',tx:'Baskı (3 altın)'},
-'Bürokrat':{col:'#7a4f3a',tx:'Yolsuzluk · Yolsuzluğu engeller'},'Politikacı':{col:'#2f5a96',tx:'Çevre Sağlama · Yolsuzluğu engeller'},
-'Aktivist':{col:'#b07d00',tx:'Baskıyı engeller'},'Avukat':{col:'#6d3490',tx:'Kayyum · Baskıyı engeller'},
-'Gazeteci':{col:'#a83226',tx:'Manipülasyon · engeller'},'Polis':{col:'#1f3a6b',tx:'Vur (5 altın) · Gazeteciyi engeller'},
-'Dedektif':{col:'#5a3f7a',tx:'Kart gör · Dedektifi engeller'},'Suikastçı':{col:'#6a121c',tx:'Suikast (7 altın) · destede tek kart'}};
+const CI={'İş Adamı':{col:'#2e6b3a',tx:'Holding +3 · Uluslararası Desteği engeller'},'Subay':{col:'#4a5a28'},'Bürokrat':{col:'#7a4f3a'},'Politikacı':{col:'#2f5a96',tx:'Çevre Sağlama · Yolsuzluğu engeller'},
+'Aktivist':{col:'#b07d00',tx:'Baskıyı engeller'},'Avukat':{col:'#6d3490',tx:'Kayyum · Baskıyı engeller'},'Gazeteci':{col:'#a83226',tx:'Manipülasyon · engeller'},
+'Polis':{col:'#1f3a6b'},'Dedektif':{col:'#5a3f7a',tx:'Kart gör · Dedektifi engeller'},'Suikastçı':{col:'#6a121c'}};
 const NOIMG=new Set();
 const SV=(bg,b)=>`<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="130" fill="${bg}"/>${b}</svg>`;
 const SH=(c,x='')=>`<path d="M6 130Q8 92 50 88Q92 92 94 130Z" fill="${c}" stroke="#222" stroke-width="1"/>${x}`;
@@ -118,25 +107,40 @@ const ART={
 'Dedektif':SV('#d98c4a','<rect width="100" height="70" fill="#5b4570"/><g stroke="#ffffff66" stroke-width="1"><path d="M10 0l-5 18M28 8l-5 18M46 0l-5 18M64 10l-5 18M82 0l-5 18M94 20l-5 18M18 40l-5 18M58 44l-5 18M90 50l-5 18"/></g>'+SH('#b89b6a','<path d="M30 96L50 122L42 92Z" fill="#9c8156"/><path d="M70 96L50 122L58 92Z" fill="#9c8156"/><path d="M44 90L50 100L56 90Z" fill="#fff"/>')+FC('#e2b08e')+'<ellipse cx="50" cy="42" rx="34" ry="8" fill="#4a3322" stroke="#222"/><path d="M32 42Q32 16 50 16Q68 16 68 42Z" fill="#5d4129" stroke="#222"/><rect x="32" y="34" width="36" height="5" fill="#2b1c12"/><circle cx="78" cy="100" r="11" fill="#cfe8ff" fill-opacity=".4" stroke="#d4af37" stroke-width="3"/><path d="M70 108L58 124" stroke="#7a5a2a" stroke-width="4"/>'),
 'Suikastçı':SV('#1a0a0d','<circle cx="50" cy="58" r="40" fill="none" stroke="#c0392b" stroke-width="1.500"/><path d="M50 8v100M0 58h100" stroke="#c0392b" stroke-width="1"/>'+SH('#0e0e10','<path d="M20 130L70 92" stroke="#3a3a3f" stroke-width="5"/>')+'<path d="M24 70Q20 22 50 20Q80 22 76 70L76 96Q50 104 24 96Z" fill="#141417" stroke="#000"/><ellipse cx="50" cy="58" rx="14" ry="16" fill="#2a2a30"/><path d="M41 54l8 2M59 54l-8 2" stroke="#ff3b3b" stroke-width="2.200"/><path d="M36 62Q50 80 64 62L64 74Q50 84 36 74Z" fill="#0a0a0c"/>')};
 
-// Fotoğraf varsa (img/<ad>.jpg) kartta o görünür, yoksa çizim görünür
-const inner=(c,up)=>{const sl=SL[c];return `<div class=art>${ART[c]||''}${NOIMG.has(sl)?'':`<img src="/img/${sl}.jpg" onerror="NOIMG.add('${sl}');this.remove()">`}</div><span class=t>${c}</span><span class=ab>${up?'SAF DIŞI':CI[c].tx}</span>`};
+let V=null,room='',pid=null,name='',es=null,TK=null,lastEv=null,dealUntil=0,q=Promise.resolve(),chatOpen=false,seenChat=0,unread=0;
 const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-let V=null,room='',pid=ls('e-pid'),name=ls('e-ad')||'',es=null,TK=null,lastEv=null,dealUntil=0,q=Promise.resolve(),chatOpen=false,seenChat=0,unread=0;
-if(!pid){pid=Math.random().toString(36).slice(2,14);ls('e-pid',pid)}
+pid=ls('e-pid');name=ls('e-ad')||'';if(!pid){pid=Math.random().toString(36).slice(2,14);ls('e-pid',pid)}
+const cfgv=()=>(V&&V.cfg)||{entrika:10,suikast:7,polis:5,baski:3,yolsuz:2,copies:4,voice:1};
+function txt(c){const g=cfgv();if(c=='Subay')return `Baskı (${g.baski} altın)`;if(c=='Bürokrat')return `Yolsuzluk (${g.yolsuz} altın) · Yolsuzluğu engeller`;
+ if(c=='Polis')return `Vur (${g.polis} altın) · Gazeteciyi engeller`;if(c=='Suikastçı')return `Suikast (${g.suikast} altın) · destede tek`;return CI[c].tx}
+const inner=(c,up)=>{const sl=SL[c];return `<div class=art>${ART[c]||''}${NOIMG.has(sl)?'':`<img src="/img/${sl}.jpg" onerror="NOIMG.add('${sl}');this.remove()">`}</div><span class=t>${c}</span><span class=ab>${up?'SAF DIŞI':txt(c)}</span>`};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
-async function api(t,x){try{const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room,pid,t,...x})});const j=await r.json();if(j.err)toast(j.err)}catch(e){toast('Bağlantı hatası')}}
-// ---- giriş ----
-function entry(edit){const r=decodeURIComponent(location.hash.slice(1))||ls('e-room')||'masa1';room=r;document.body.classList.remove('ig');
- const has=name&&!edit;
- $('app').innerHTML=`<div class=entry><h1 class=logo>ENTRİKA</h1><div class=sub>Blöf · İttifak · İhanet</div><button class=play onclick="go()">▶ OYNA</button>`+
- (has?`<div class=mu>👤 ${esc(name)} · 🚪 ${esc(r)} · <a href="#" onclick="entry(1);return false" style="color:var(--ac)">değiştir</a></div>`:`<div class=opts><input id=n type=text maxlength=16 placeholder="Adın" value="${esc(name)}"><input id=r type=text maxlength=24 placeholder="Oda adı" value="${esc(r)}"></div>`)+`</div>`}
-function go(){const n=$('n'),r=$('r');if(n){name=n.value.trim();room=(r.value.trim()||'masa1').toLowerCase()}
- if(!name)return toast('Önce adını yaz');ls('e-ad',name);ls('e-room',room);location.hash=encodeURIComponent(room);
- try{const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}
- connect()}
-function connect(){if(es)es.close();lastEv=null;V=null;document.body.classList.add('ig');$('app').innerHTML='<div class=entry><div class=mu>Bağlanıyor… (sunucu uyuyorsa 1 dakika sürebilir)</div></div>';
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+async function api(t,x){try{const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room,pid,t,...x})});const j=await r.json();if(j.err)toast(j.err);return j}catch(e){toast('Bağlantı hatası');return{}}}
+// ---- giriş / oda kur / odaya katıl ----
+const hashRoom=()=>decodeURIComponent(location.hash.slice(1)).toLowerCase();
+function entry(){document.body.classList.remove('ig');$('app').innerHTML=`<div class=entry><h1 class=logo>ENTRİKA</h1><div class=sub>Blöf · İttifak · İhanet</div>
+ <input id=n class=bigin type=text maxlength=16 placeholder="ADIN" value="${esc(name)}"><button class="bigbtn play" onclick="go()">▶ OYNA</button>${hashRoom()?`<div class=mu>Davet edildiğin oda: <b>${esc(hashRoom())}</b></div>`:''}</div>`}
+function go(){name=$('n').value.trim();if(!name)return toast('Önce adını yaz');ls('e-ad',name);if(hashRoom())return joinRoom(hashRoom());menu()}
+function menu(){$('app').innerHTML=`<div class=entry><h1 class=logo>ENTRİKA</h1><div class=sub>Merhaba ${esc(name)}</div>
+ <button class=bigbtn onclick="createScr()">🏠 Oda kur</button><button class="bigbtn g" onclick="joinScr()">🔑 Odaya katıl</button><button class=g onclick="entry()">← Geri</button></div>`}
+const SET=[['entrika','Entrika parası',1,30],['suikast','Suikastçı parası',1,30],['polis','Polis parası',1,30],['baski','Subay (Baskı) parası',1,30],['yolsuz','Bürokrat yolsuzluk parası',1,10],['copies','Karakter başı kart sayısı',2,6]];
+let draft={entrika:10,suikast:7,polis:5,baski:3,yolsuz:2,copies:4,voice:1};
+function createScr(){$('app').innerHTML=`<div class=entry><h2 style="margin:0">Oda ayarları</h2><div class=form>
+ <div class=mu>Oda adı (boş bırakırsan otomatik)</div><input id=rn type=text maxlength=24 placeholder="örn. masa1">`+
+ SET.map(([k,l,a,b])=>`<div class=row><span>${l}</span><span><button class=g onclick="stp('${k}',-1)">−</button><b id=v_${k}>${draft[k]}</b><button class=g onclick="stp('${k}',1)">+</button></span></div>`).join('')+
+ `<div class=row><span>Konuşma ayarı<br><span class=mu id=vtd></span></span><button class=g id=vt onclick="tv()"></button></div></div>
+ <button class=bigbtn onclick="doCreate()">Odayı kur</button><button class=g onclick="menu()">← Geri</button></div>`;vtUpd()}
+function stp(k,d){const s=SET.find(x=>x[0]==k);draft[k]=Math.max(s[2],Math.min(s[3],draft[k]+d));$('v_'+k).textContent=draft[k]}
+function tv(){draft.voice=draft.voice?0:1;vtUpd()}
+function vtUpd(){$('vt').textContent=draft.voice?'AÇIK':'KAPALI';$('vtd').textContent=draft.voice?'Sadece sırası olan, meydan okuyan ve engelleyen konuşur':'Herkes aynı anda konuşabilir'}
+async function doCreate(){const j=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:'create',room:$('rn').value.trim(),pid,name,cfg:draft})}).then(r=>r.json()).catch(()=>({err:'Bağlantı hatası'}));
+ if(j.err)return toast(j.err);room=j.room;location.hash=encodeURIComponent(room);connect()}
+function joinScr(){$('app').innerHTML=`<div class=entry><h2 style="margin:0">Odaya katıl</h2><input id=jr class=bigin type=text maxlength=24 placeholder="ODA ADI"><button class=bigbtn onclick="joinRoom($('jr').value.trim().toLowerCase())">Katıl</button><button class=g onclick="menu()">← Geri</button></div>`}
+async function joinRoom(r){if(!r)return toast('Oda adını yaz');const j=await fetch('/room?room='+encodeURIComponent(r)).then(x=>x.json()).catch(()=>({err:'Bağlantı hatası'}));
+ if(j.err){location.hash='';return toast(j.err+' Önce biri odayı kurmalı.')}room=j.room;location.hash=encodeURIComponent(room);connect()}
+function connect(){if(es)es.close();lastEv=null;V=null;connect.j=0;document.body.classList.add('ig');$('app').innerHTML='<div class=entry><div class=mu>Bağlanıyor…</div></div>';
  es=new EventSource('/events?room='+encodeURIComponent(room)+'&pid='+pid);
  es.addEventListener('sig',e=>onSig(JSON.parse(e.data)).catch(()=>{}));
  es.onmessage=e=>{V=JSON.parse(e.data);if(V.me<0&&V.phase=='lobby'&&!connect.j){connect.j=1;api('join',{name})}if(V.me>=0)connect.j=0;onEvs();chatUpd();voiceSync();render()}}
@@ -180,7 +184,7 @@ $('ci').addEventListener('keydown',e=>{if(e.key=='Enter')sendChat()});
 let mic=null,vOn=false,talk=false;const peers={},hi={};
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]};
 const sig=(to,d)=>api('sig',{to,d});
-function canTalk(){if(!V||V.me<0)return false;const p=V.p,m=V.me;if(V.phase=='lobby'||V.phase=='over')return true;
+function canTalk(){if(!V||V.me<0)return false;if(!V.cfg.voice)return true;const p=V.p,m=V.me;if(V.phase=='lobby'||V.phase=='over')return true;
  if(V.phase=='action')return V.turn==m;if(V.phase=='resp')return m==p.i||m==p.b||V.who.includes(m);return false}
 function applyMic(){if(!mic)return;if(talk&&!canTalk())talk=false;const on=talk&&canTalk();mic.getAudioTracks().forEach(t=>t.enabled=on);const e=V&&$('s'+V.me);if(e)e.classList.toggle('talk',on)}
 async function voiceBtn(){if(!vOn){try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){return toast('Mikrofon izni gerekli')}
@@ -204,18 +208,25 @@ async function onSig(m){const i=m.from,d=m.d;if(!vOn||!V)return;
  if(d.c){const o=peerFor(i);if(o.pc.remoteDescription)await o.pc.addIceCandidate(d.c);else o.q.push(d.c)}}
 // ---- arayüz ----
 const tb=q=>`<span class="tm ${q.team}">${q.team=='L'?WING:FLAG}${TN[q.team]}</span>`;
+function lab(k,o){const a=A[k];let c='';if(k=='yolsuz')c=` (${cfgv().yolsuz} altın al)`;else if(o&&o.cost&&!/altın/.test(a.n))c=` (${o.cost} altın)`;return a.n+c}
 function seat(p,i){const me=i==V.me,hand=p.cards.map((c,k)=>cardHtml(c,k,p.cards.length)).join('');
- const cls=`seat ${i==V.turn&&V.phase!='over'&&V.phase!='lobby'?'turn':''} ${p.alive?'':'dead'} ${p.on?'':'off'}`;
- return `<div id=s${i} class="${cls}"><div><div class=nm>${esc(p.name)}${me?' (sen)':''}${tb(p)}</div><div class=co><img src="/img/coin.png">${p.coins}</div></div><div id=h${i} class="hand ${Date.now()<dealUntil?'hide':''}">${hand}</div></div>`}
-function topBar(){const lab=!vOn?'🎤 Sesi aç':talk&&canTalk()?'🔴 Konuşuyorsun':canTalk()?'🎙 Konuş':'🔇 Sıra sende değil';
- return `<div class=top><div class=rm>🚪 ${esc(room)} <button class="g ib" onclick="share()">Link</button></div><div><button class="${vOn&&talk?'':'g'} ib" onclick="voiceBtn()">${lab}</button><button class="g ib" onclick="toggleChat()">💬${unread?`<span class=bd>${unread}</span>`:''}</button><button class="g ib" onclick="$('help').classList.add('on')">?</button></div></div>`}
-function render(){const el=$('app');if(!V)return;const P=V.players,mi=V.me;let h='<div class=game>'+topBar();
- if(V.phase=='lobby'){h+=`<div class=tbl style="grid-column:1/3;align-items:center;justify-content:center"><div class=pnl style="flex:none;min-width:260px;text-align:center"><b>Oyuncular</b>${P.map(p=>`<div>${esc(p.name)} ${p.on?'':'<span class=mu>(çevrimdışı)</span>'}</div>`).join('')}<br>`+
-  (mi==0?`<button ${P.length<2?'disabled':''} onclick="api('start')">Oyunu başlat (${P.length}/8)</button><div class=mu>En az 2 kişi gerekli.</div>`:'<div class=mu>İlk katılanın oyunu başlatması bekleniyor…</div>')+`</div></div></div>`;el.innerHTML=h;return}
- h+=`<div class=tbl><div class=opp>${P.map((p,i)=>i!=mi?seat(p,i):'').join('')}</div>`+
+ const cls=`seat ${me?'me':''} ${i==V.turn&&V.phase!='over'&&V.phase!='lobby'?'turn':''} ${p.alive?'':'dead'} ${p.on?'':'off'}`;
+ return `<div id=s${i} class="${cls}"><div class=nm>${esc(p.name)}${me?' (sen)':''}${tb(p)}</div><div class=co><img src="/img/coin.png">${p.coins}</div><div id=h${i} class="hand ${Date.now()<dealUntil?'hide':''}">${hand}</div></div>`}
+function topBar(){const lab2=!vOn?'🎤 Sesi aç':talk&&canTalk()?'🔴 Konuşuyorsun':canTalk()?'🎙 Konuş':'🔇 Sıra sende değil';
+ return `<div class=top><div class=rm>🚪 ${esc(room)} <button class="g ib" onclick="share()">Link</button></div><div><button class="${vOn&&talk?'':'g'} ib" onclick="voiceBtn()">${lab2}</button><button class="g ib" onclick="toggleChat()">💬${unread?`<span class=bd>${unread}</span>`:''}</button><button class="g ib" onclick="help()">?</button></div></div>`}
+function help(){const g=cfgv();$('hb').innerHTML=`<b>Hamle rehberi</b><p>Her karakter hamlesi bir iddiadır, blöf yapabilirsin. Meydan okuyan haksızsa kart kaybeder, blöf yakalanırsa sen kaybedersin. ${V?V.forced:10}+ altında Entrika zorunlu.</p>
+<p>Entrika ${g.entrika} altın, engellenemez. Baskı (Subay) ${g.baski}, Polis vuruşu ${g.polis}, Suikast ${g.suikast} altın. Yolsuzluk ${g.yolsuz} altın çalar.</p>
+<p>Aynı takımdakiler birbirine Entrika, Baskı, Yolsuzluk, Manipülasyon, Polis vuruşu yapamaz ve Uluslararası Desteği engelleyemez (herkes aynı takımdaysa serbest). Suikast ve Dedektif takım kısıtına takılmaz.</p>
+<p>Dönüşüm: Kara Para havuzuna 1 altın = kendi takımın, 2 altın = rakibin takımı değişir. Kara Para: İş Adamın yoksa havuzu al.</p>
+<p>Polis: Aktivist vuruşu engeller, Gazeteciyi engeller. Dedektif: bir rakibin kartına bakar. Suikastçı destede tek. Politikacı: tek kartın kaldıysa tekrar iki kart olursun. Kayyum: elenenin altınlarını al.</p>
+<p>Ses: konuşma ayarı ${g.voice?'AÇIK: sadece sırası olan, meydan okuyan ve engelleyen konuşabilir':'KAPALI: herkes aynı anda konuşabilir'}.</p><p class=mu>Kapatmak için dokun.</p>`;$('help').classList.add('on')}
+function render(){const el=$('app');if(!V)return;const P=V.players,mi=V.me,g=V.cfg;let h='<div class=game>'+topBar();
+ if(V.phase=='lobby'){h+=`<div class=pnl style="text-align:center"><b>Oyuncular</b>${P.map(p=>`<div>${esc(p.name)} ${p.on?'':'<span class=mu>(çevrimdışı)</span>'}</div>`).join('')}<br>`+
+  (mi==0?`<button ${P.length<2?'disabled':''} onclick="api('start')">Oyunu başlat (${P.length}/8)</button><div class=mu>En az 2 kişi gerekli.</div>`:'<div class=mu>İlk katılanın oyunu başlatması bekleniyor…</div>')+`</div>`+
+  `<div class=pnl><b>Oda ayarları</b><div class=mu>Entrika ${g.entrika} · Suikastçı ${g.suikast} · Polis ${g.polis} · Subay ${g.baski} · Yolsuzluk ${g.yolsuz} · Karakter başı kart ${g.copies} · Konuşma ${g.voice?'kısıtlı':'serbest'}</div></div></div>`;el.innerHTML=h;return}
+ h+=`<div class=opp>${P.map((p,i)=>i!=mi?seat(p,i):'').join('')}</div>`+
   `<div class=mid><div id=deck class=pile><div class=it>${V.deck}</div>Deste</div><div id=bank class=pile><div class=it><img src="/img/coin.png"></div>Kasa</div><div id=pool class=pile><div class=it>${V.pool}</div>Kara Para</div></div>`+
-  (mi>=0?`<div class=mine><div class=me>${seat(P[mi],mi)}</div></div>`:'')+`</div>`+
-  `<div class=side><div class=pnl id=pn>${panel()}</div><div class=logb>${V.log.map(t=>`<div>${esc(t)}</div>`).join('')}</div></div></div>`;
+  (mi>=0?seat(P[mi],mi):'')+`<div class=pnl id=pn>${panel()}</div><div class=logb>${V.log.map(t=>`<div>${esc(t)}</div>`).join('')}</div></div>`;
  el.innerHTML=h;applyMic()}
 function nmx(i){return esc(V.players[i].name)}
 function panel(){const x=panel1();return V.peek?`<div class=mu style="margin-bottom:6px">🔍 ${nmx(V.peek.t)} oyuncusunun kartlarından biri <b>${V.peek.c}</b> (sonra değişmiş olabilir)</div>`+x:x}
@@ -223,8 +234,8 @@ function panel1(){const P=V.players,mi=V.me,p=V.p;
  if(mi<0)return 'Oyunu izliyorsun.';
  if(V.phase=='over')return `<b>Oyun bitti! Kazanan: ${nmx(V.winner)}</b><br>`+(mi==0?`<button onclick="api('again')">Yeni oyun (lobi)</button>`:'');
  if(V.phase=='action'){if(V.turn!=mi)return `${nmx(V.turn)} oynuyor…`;const o=V.opts;
-  if(TK)return `Hedef seç (${A[TK].n}):<br>`+o[TK].ts.map(i=>`<button onclick="act('${TK}',${i})">${nmx(i)}</button>`).join('')+'<button class=g onclick="TK=null;render()">Vazgeç</button>';
-  return '<b>Sıra sende</b>'+(P[mi].coins>=10?' <span class=mu>(10+ altın: Entrika zorunlu)</span>':'')+'<br>'+Object.keys(A).map(k=>`<button ${o[k].ok?'':'disabled'} onclick="pick('${k}')">${A[k].n}${A[k].ch&&!A[k].neg?' · '+A[k].ch:''}</button>`).join('')}
+  if(TK)return `Hedef seç (${lab(TK,o[TK])}):<br>`+o[TK].ts.map(i=>`<button onclick="act('${TK}',${i})">${nmx(i)}</button>`).join('')+'<button class=g onclick="TK=null;render()">Vazgeç</button>';
+  return '<b>Sıra sende</b>'+(P[mi].coins>=V.forced?` <span class=mu>(${V.forced}+ altın: Entrika zorunlu)</span>`:'')+'<br>'+Object.keys(A).map(k=>`<button ${o[k].ok?'':'disabled'} onclick="pick('${k}')">${lab(k,o[k])}${A[k].ch&&!A[k].neg?' · '+A[k].ch:''}</button>`).join('')}
  if(V.phase=='resp'){const a=A[p.a],tg=a.t?' → '+nmx(p.t):'';let h;
   if(p.stage=='claim')h=`${nmx(p.i)} ${a.neg?'elinde <b>İş Adamı olmadığını</b> iddia ediyor':'<b>'+a.ch+'</b> olduğunu iddia ediyor'}: ${a.n}${tg}`;
   else if(p.stage=='counter')h=`${nmx(p.i)}: ${a.n}${tg}. Engellemek ister misin?`;
@@ -241,5 +252,5 @@ function act(k,t){TK=null;api('act',{k,to:t});render()}
 function doManip(){api('manip',{d:[...document.querySelectorAll('.mps')].map(x=>x.value)})}
 function share(){const u=location.origin+'/#'+encodeURIComponent(room);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link kopyalandı'),()=>prompt('Linki kopyala:',u))}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
-if(location.hash.length>1&&name){room=decodeURIComponent(location.hash.slice(1)).toLowerCase();connect()}else entry();
+if(location.hash.length>1&&name)joinRoom(hashRoom());else entry();
 </script></body></html>

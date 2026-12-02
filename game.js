@@ -3,27 +3,32 @@
 const CH=['İş Adamı','Subay','Bürokrat','Politikacı','Aktivist','Avukat','Gazeteci','Polis','Dedektif','Suikastçı'];
 const A={yerel:{n:'Yerel Destek (+1)'},ulus:{n:'Uluslararası Destek (+2)',blk:['İş Adamı'],any:1},
 donusme:{n:'Dönüşüm: kendin (1 altın)',cost:1},donus:{n:'Dönüşüm: rakip (2 altın)',cost:2,t:1},
-karapara:{n:'Kara Para (havuzu al)',ch:'İş Adamı',neg:1},entrika:{n:'Entrika (7 altın)',cost:7,t:1},
-holding:{n:'Holding Desteği (+3)',ch:'İş Adamı'},baski:{n:'Baskı (3 altın)',ch:'Subay',cost:3,t:1,blk:['Aktivist','Avukat']},
-yolsuz:{n:'Yolsuzluk (2 altın al)',ch:'Bürokrat',t:1,blk:['Bürokrat','Politikacı']},cevre:{n:'Çevre Sağlama',ch:'Politikacı'},
+karapara:{n:'Kara Para (havuzu al)',ch:'İş Adamı',neg:1},entrika:{n:'Entrika',t:1},
+holding:{n:'Holding Desteği (+3)',ch:'İş Adamı'},baski:{n:'Baskı',ch:'Subay',t:1,blk:['Aktivist','Avukat']},
+yolsuz:{n:'Yolsuzluk',ch:'Bürokrat',t:1,blk:['Bürokrat','Politikacı']},cevre:{n:'Çevre Sağlama',ch:'Politikacı'},
 manip:{n:'Manipülasyon',ch:'Gazeteci',t:1,blk:['Gazeteci','Polis']},
-polis:{n:'Polis: Vur (5 altın)',ch:'Polis',cost:5,t:1,blk:['Aktivist']},
+polis:{n:'Polis: Vur',ch:'Polis',t:1,blk:['Aktivist']},
 dedektif:{n:'Dedektif: Kart gör',ch:'Dedektif',t:1,blk:['Dedektif']},
-suikast:{n:'Suikast (7 altın)',ch:'Suikastçı',cost:7,t:1},kayyum:{n:'Kayyum (elenenin altınları)',ch:'Avukat',t:1}};
+suikast:{n:'Suikast',ch:'Suikastçı',t:1},kayyum:{n:'Kayyum (elenenin altınları)',ch:'Avukat',t:1}};
 const TN={L:'Liberal',U:'Ulusalcı'};
 const lv=P=>P.cards.filter(c=>!c.up);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const lg=(s,t)=>{s.log.unshift(t);if(s.log.length>14)s.log.pop()};
 const ev=(s,o)=>{o.id=++s.evn;s.evs.push(o);if(s.evs.length>40)s.evs.shift()};
 const coin=(s,f,t,n)=>{if(n>0)ev(s,{t:'coin',f,to:t,n})};
-function newRoom(){return{players:[],phase:'lobby',turn:0,deck:[],pool:0,p:null,lose:null,mp:null,peek:null,log:[],evs:[],evn:0,winner:null}}
+const DEF={entrika:10,suikast:7,polis:5,baski:3,yolsuz:2,copies:4,voice:1};
+const LIM={entrika:[1,30],suikast:[1,30],polis:[1,30],baski:[1,30],yolsuz:[1,10],copies:[2,6],voice:[0,1]};
+function cfgOf(c){const r={};for(const k in DEF){let v=parseInt(c&&c[k]);if(isNaN(v))v=DEF[k];r[k]=Math.max(LIM[k][0],Math.min(LIM[k][1],v))}return r}
+const cst=(s,k)=>({entrika:s.cfg.entrika,suikast:s.cfg.suikast,polis:s.cfg.polis,baski:s.cfg.baski}[k]??A[k].cost??0);
+const forced=s=>Math.max(10,s.cfg.entrika);
+function newRoom(cfg){return{cfg:cfgOf(cfg),players:[],phase:'lobby',turn:0,deck:[],pool:0,p:null,lose:null,mp:null,peek:null,log:[],evs:[],evn:0,winner:null}}
 function alive(s){return s.players.map((p,i)=>p.alive?i:-1).filter(i=>i>=0)}
 function allSame(s){return new Set(alive(s).map(i=>s.players[i].team)).size<2}
 function ok(s,i,j){return i!=j&&(s.players[i].team!=s.players[j].team||allSame(s))}
 function vt(s,k,me,i){const q=s.players[i];if(k=='kayyum')return !q.alive&&q.coins>0;if(k=='donus'||k=='dedektif'||k=='suikast')return q.alive&&i!=me;return q.alive&&ok(s,me,i)}
 function opts(s,mi){const P=s.players[mi],r={};
  for(const k in A){const a=A[k],ts=a.t?s.players.map((_,i)=>i).filter(i=>vt(s,k,mi,i)):null;
-  r[k]={ok:!(a.cost>P.coins)&&!(a.t&&!ts.length)&&!(k=='karapara'&&!s.pool)&&(P.coins<10||k=='entrika'),ts}}
+  r[k]={cost:cst(s,k),ok:!(cst(s,k)>P.coins)&&!(a.t&&!ts.length)&&!(k=='karapara'&&!s.pool)&&(P.coins<forced(s)||k=='entrika'),ts}}
  return r}
 function endTurn(s){s.p=null;s.lose=null;s.mp=null;const w=alive(s);
  if(w.length<2){s.phase='over';s.winner=w[0];lg(s,'Kazanan: '+s.players[w[0]].name);ev(s,{t:'win',i:w[0]});return}
@@ -49,7 +54,7 @@ function exec(s){const p=s.p,a=A[p.a],me=s.players[p.i],T=a.t?s.players[p.t]:nul
  if(p.a=='donus')flip(T,p.t);
  if(p.a=='karapara'){lg(s,me.name+' Kara Para havuzundan '+s.pool+' altın aldı');coin(s,'pool',p.i,s.pool);me.coins+=s.pool;s.pool=0}
  if(p.a=='kayyum'){lg(s,me.name+' Kayyum ile '+T.coins+' altın aldı');coin(s,p.t,p.i,T.coins);me.coins+=T.coins;T.coins=0}
- if(p.a=='yolsuz'){const k=Math.min(2,T.coins);T.coins-=k;me.coins+=k;coin(s,p.t,p.i,k);lg(s,me.name+', '+T.name+' oyuncusundan '+k+' altın aldı')}
+ if(p.a=='yolsuz'){const k=Math.min(s.cfg.yolsuz,T.coins);T.coins-=k;me.coins+=k;coin(s,p.t,p.i,k);lg(s,me.name+', '+T.name+' oyuncusundan '+k+' altın aldı')}
  if(p.a=='baski'||p.a=='polis'||p.a=='suikast'){const w={baski:'Baskı',polis:'Polis vuruşu',suikast:'Suikast'}[p.a];lg(s,w+' başarılı: '+T.name);if(p.a!='baski')ev(s,{t:'banner',x:w.toUpperCase()+'!'});return hit(s,p.t,'end')}
  if(p.a=='dedektif'){const L=lv(T),c=L[Math.floor(Math.random()*L.length)];s.peek={by:p.i,t:p.t,c:c.c};lg(s,me.name+', '+T.name+' oyuncusunun bir kartına baktı');ev(s,{t:'swap',i:p.t})}
  if(p.a=='cevre'){redraw2(s,me);lg(s,me.name+' çevresini yeniledi');ev(s,{t:'swap',i:p.i})}
@@ -68,7 +73,8 @@ function join(s,pid,name){name=String(name||'').trim().slice(0,16);if(!name)retu
  if(s.phase!='lobby')return 'Oyun başlamış.';if(s.players.length>=8)return 'Oda dolu (8 kişi).';
  s.players.push({id:pid,name,coins:2,cards:[],alive:true,team:'L',on:true});return null}
 function start(s,pid){if(s.phase!='lobby'||idx(s,pid)!=0)return 'Sadece ilk katılan başlatabilir.';if(s.players.length<2)return 'En az 2 kişi gerekli.';
- const d=[];CH.forEach(c=>{const n=c=='Suikastçı'?1:c=='Politikacı'?3:4;for(let i=0;i<n;i++)d.push(c)});shuf(d);s.peek=null;
+ const d=[],cp=s.cfg.copies;CH.forEach(c=>{const n=c=='Suikastçı'?1:c=='Politikacı'?Math.max(1,cp-1):cp;for(let i=0;i<n;i++)d.push(c)});
+ if(d.length<s.players.length*2+6)return 'Kart sayısı az: karakter başı kart sayısını artır.';shuf(d);s.peek=null;
  s.players.forEach((p,i)=>{p.coins=2;p.alive=true;p.team=i%2?'U':'L';p.cards=[{c:d.shift(),up:false},{c:d.shift(),up:false}]});
  s.deck=d;s.pool=0;s.turn=Math.floor(Math.random()*s.players.length);s.phase='action';s.p=null;s.winner=null;s.log=['Oyun başladı!'];ev(s,{t:'deal'});return null}
 function again(s,pid){if(s.phase!='over'||idx(s,pid)!=0)return 'Sadece ilk katılan başlatabilir.';
@@ -76,7 +82,7 @@ function again(s,pid){if(s.phase!='over'||idx(s,pid)!=0)return 'Sadece ilk katı
 function act(s,pid,k,t){const mi=idx(s,pid);if(s.phase!='action'||mi!=s.turn)return 'Sıra sende değil.';
  const a=A[k],o=opts(s,mi)[k];if(!a||!o.ok)return 'Bu hamle şu an yapılamaz.';if(a.t&&!o.ts.includes(t))return 'Geçersiz hedef.';
  const P=s.players[mi];
- if(a.cost){P.coins-=a.cost;if(k.startsWith('donus')){s.pool+=a.cost;coin(s,mi,'pool',a.cost)}else coin(s,mi,'bank',a.cost)}
+ const cs=cst(s,k);if(cs){P.coins-=cs;if(k.startsWith('donus')){s.pool+=cs;coin(s,mi,'pool',cs)}else coin(s,mi,'bank',cs)}
  s.p={a:k,i:mi,t:a.t?t:null,pass:[],stage:null};
  lg(s,P.name+': '+a.n+(a.t?' → '+s.players[t].name:''));
  if(k=='entrika')hit(s,t,'end');
@@ -97,7 +103,7 @@ function resp(s,pid,kind,ch){const mi=idx(s,pid);if(s.phase!='resp'||!who(s).inc
    else{lg(s,C.name+' '+need+' gösterdi');ev(s,{t:'reveal',i:claimer,c:need});swap(s,card)}
    hit(s,mi,cl?'claimok':'bstand')}
   else{lg(s,C.name+(neg?' İş Adamı sakladığı ortaya çıktı!':' blöf yaptı!'));ev(s,{t:'bluff',i:claimer});
-   if(cl){C.coins+=a.cost||0;coin(s,'bank',claimer,a.cost||0);hit(s,claimer,'end')}else hit(s,claimer,'bfail')}}
+   if(cl){const rc=cst(s,p.a);C.coins+=rc;coin(s,'bank',claimer,rc);hit(s,claimer,'end')}else hit(s,claimer,'bfail')}}
  else return 'Geçersiz.';
  return null}
 function lose(s,pid,k){const i=idx(s,pid);if(s.phase!='lose'||s.lose.i!=i)return 'Kart kaybetme sırası sende değil.';
@@ -109,8 +115,8 @@ function manip(s,pid,d){const m=s.mp;if(s.phase!='manip'||idx(s,pid)!=m.i)return
  shuf(s.deck);lg(s,s.players[m.i].name+' manipülasyon yaptı');ev(s,{t:'swap',i:m.i});ev(s,{t:'swap',i:m.t});endTurn(s);return null}
 // ---- kişiye özel görünüm: rakip kartları ve deste gizli ----
 function view(s,pid){const mi=idx(s,pid);
- return{me:mi,phase:s.phase,turn:s.turn,deck:s.deck.length,pool:s.pool,winner:s.winner,log:s.log,evs:s.evs,evn:s.evn,
+ return{cfg:s.cfg,forced:forced(s),me:mi,phase:s.phase,turn:s.turn,deck:s.deck.length,pool:s.pool,winner:s.winner,log:s.log,evs:s.evs,evn:s.evn,
   players:s.players.map((p,i)=>({name:p.name,coins:p.coins,team:p.team,alive:p.alive,on:p.on,cards:p.cards.map(c=>c.up||i==mi?{c:c.c,up:c.up}:{up:false})})),
   p:s.p&&{a:s.p.a,i:s.p.i,t:s.p.t,stage:s.p.stage,b:s.p.b,bc:s.p.bc},who:s.phase=='resp'?who(s):[],lose:s.lose?{i:s.lose.i}:null,
   peek:s.peek&&s.peek.by==mi?s.peek:null,mp:s.mp?(s.mp.i==mi?{i:s.mp.i,t:s.mp.t,cs:s.mp.cs}:{i:s.mp.i}):null,opts:s.phase=='action'&&s.turn==mi?opts(s,mi):null}}
-module.exports={newRoom,join,start,again,act,resp,lose,manip,view,A,CH,vt,who,opts};
+module.exports={cfgOf,newRoom,join,start,again,act,resp,lose,manip,view,A,CH,vt,who,opts};
